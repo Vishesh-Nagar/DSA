@@ -1,19 +1,18 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        unordered_map<char, int> mp;
+        if (s.length() != t.length())
+            return false;
+        vector<int> mp(26, 0);
         for (char c : s) {
             mp[c - 'a']++;
         }
         for (char c : t) {
-            if (mp.find(c - 'a') == mp.end()) {
+            if (mp[c - 'a'] == 0) {
                 return false;
             }
             mp[c - 'a']--;
-            if (mp[c - 'a'] == 0) {
-                mp.erase(c - 'a');
-            }
         }
-        return mp.size() == 0;
+        return true;
     }
 };
