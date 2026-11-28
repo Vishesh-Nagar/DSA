@@ -1,20 +1,15 @@
 class Solution {
 public:
     string reverseWords(string s) {
-        string ans;
-        string word = "";
+        int start = 0, end = 0;
         for (char c : s) {
             if (c == ' ') {
-                reverse(word.begin(), word.end());
-                ans.append(word);
-                ans.push_back(' ');
-                word = "";
-            } else {
-                word += c;
+                reverse(s.begin() + start, s.begin() + end);
+                start = end + 1;
             }
+            end++;
         }
-        reverse(word.begin(), word.end());
-        ans.append(word);
-        return ans;
+        reverse(s.begin() + start, s.begin() + end);
+        return s;
     }
 };
