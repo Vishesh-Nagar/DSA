@@ -2,16 +2,17 @@ class Solution {
 public:
 #define pii pair<int, int>
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        vector<int> ans;
-        unordered_map<int, int> mp;
-        for (auto it : nums)
-            mp[it]++;
-        priority_queue<pii, vector<pii>, greater<pii>> pq;
+        unordered_map<int, int> mp;                     // {element, frequency}
+        for (int i : nums) {
+            mp[i]++;
+        }
+        priority_queue<pii, vector<pii>, greater<>> pq; // {frequency, element}
         for (auto it : mp) {
             pq.push({it.second, it.first});
             if (pq.size() > k)
                 pq.pop();
         }
+        vector<int> ans;
         while (!pq.empty()) {
             ans.push_back(pq.top().second);
             pq.pop();
