@@ -2,33 +2,30 @@ class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
         int n = matrix.size(), m = matrix[0].size();
-        int left = 0, right = m - 1, top = 0, bottom = n - 1;
-        vector<int> result;
-        while (left <= right && top <= bottom) {
-            // Top row traversal, increase top row index
-            for (int i = left; i <= right; i++)
-                result.push_back(matrix[top][i]);
-            top++;
-
-            // Right col traversal, reduce right col index
-            for (int i = top; i <= bottom; i++)
-                result.push_back(matrix[i][right]);
-            right--;
-            
-            // Bottom row traversal, decrease bottom row index
-            if (top <= bottom) {
-                for (int i = right; i >= left; i--)
-                    result.push_back(matrix[bottom][i]);
-                bottom--;
+        int l = 0, r = m - 1, t = 0, b = n - 1;
+        vector<int> ans;
+        while (t <= b && l <= r) {
+            for (int i = l; i <= r; i++) {
+                ans.push_back(matrix[t][i]);
             }
-            
-            // Left col traversal, increase left col index
-            if (left <= right) {
-                for (int i = bottom; i >= top; i--)
-                    result.push_back(matrix[i][left]);
-                left++;
+            t++;
+            for (int j = t; j <= b; j++) {
+                ans.push_back(matrix[j][r]);
+            }
+            r--;
+            if (t <= b) {
+                for (int i = r; i >= l; i--) {
+                    ans.push_back(matrix[b][i]);
+                }
+                b--;
+            }
+            if (l <= r) {
+                for (int j = b; j >= t; j--) {
+                    ans.push_back(matrix[j][l]);
+                }
+                l++;
             }
         }
-        return result;
+        return ans;
     }
 };
