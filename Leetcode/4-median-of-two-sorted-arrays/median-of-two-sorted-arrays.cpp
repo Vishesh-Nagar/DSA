@@ -2,29 +2,31 @@ class Solution {
 public:
     double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
         int n = nums1.size(), m = nums2.size();
-        int total = n + m;
-        int ind0 = (total - 1) / 2;
-        int ind1 = total / 2;
-        int i = 0, j = 0, count = 0;
-        int curr = 0, prev = 0;
-        while (i < n || j < m) {
-            prev = curr;
-            if (i < n && (j >= m || nums1[i] <= nums2[j])) {
-                curr = nums1[i];
-                i++;
-            } else {
-                curr = nums2[j];
-                j++;
+        if (n > m)
+            return findMedianSortedArrays(nums2, nums1);
+
+        int medianIndex = (n + m + 1) / 2;
+        int l = 0, r = n;
+
+        while (l <= r) {
+            int Px = l + (r - l) / 2;  // Partition from nums1
+            int Py = medianIndex - Px; // partition from nums2
+
+            int a1 = Px > 0 ? nums1[Px - 1] : INT_MIN;
+            int a2 = Px < n ? nums1[Px] : INT_MAX;
+            int b1 = Py > 0 ? nums2[Py - 1] : INT_MIN;
+            int b2 = Py < m ? nums2[Py] : INT_MAX;
+
+            if (a1 > b2)
+                r = Px - 1;
+            else if (b1 > a2)
+                l = Px + 1;
+            else {
+                if ((n + m) % 2 != 0)
+                    return max(a1, b1);
+                return ((double)max(a1, b1) + min(a2, b2)) / 2.0;
             }
-            if (count == ind1) {
-                if (total % 2 == 0) {
-                    return (prev + curr) / 2.0;
-                } else {
-                    return curr;
-                }
-            }
-            count++;
         }
-        return 0.0;
+        return -1;
     }
 };
